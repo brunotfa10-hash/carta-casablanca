@@ -92,21 +92,22 @@ const MENU=[
   ["Rabas","$23.000","Porción para compartir de anillos de calamar fritos, junto con gajos de limón."]]}]},
  {id:"minutas",t:"Minutas",g:[{i:[
   ["Paella de mariscos","$26.000","Clásica receta española con arroz, mejillones, camarones, almejas, calamares y sofrito artesanal."],
-  ["Empanadas","$4.000","",["Pollo"]],
+  ["Empanadas","$4.000","",["Pollo","Carne","Jamón y queso","Queso y cebolla"]],
   ["Suprema","$24.000","Filet de pollo rebozado, acompañado con papas fritas, ensalada mixta o puré de papa."],
   ["Suprema napolitana","$27.900","Filet de pollo rebozado con salsa de tomate, jamón y queso, acompañado con papas fritas, puré o ensalada mixta."],
-  ["Milanesa de ternera","$24.000","Ternera rebozada, acompañada con papas fritas, ensalada mixta o puré de papa."],
+  ["Milanesa de ternera","$25.000","Ternera rebozada, acompañada con papas fritas, ensalada mixta o puré de papa."],
   ["Milanesa de ternera napolitana","$28.900","Ternera rebozada, con salsa de tomate, jamón y queso, acompañada con papas fritas, ensalada mixta o puré de papa."],
-  ["Ojo de bife","$38.000","Acompañado con papas fritas, ensalada mixta o puré de papa."]]}]},
+  ["Ojo de bife","$35.000","Acompañado con papas fritas, ensalada mixta o puré de papa."]]}]},
  {id:"pastas",t:"Pastas",g:[{i:[
-  ["Sorrentinos","$26.000","Clásicos sorrentinos rellenos de jamón y mozzarella."],
+  ["Sorrentinos","$27.900","Clásicos sorrentinos rellenos de jamón y mozzarella."],
   ["Raviolones","$26.000","Raviolones rellenos de 4 quesos."],
   ["Tallarines","$21.900","Clásicos tallarines caseros."],
-  ["Salsas","$4.000","",["Fileto","Boloñesa"]]]}]},
+  ["Salsas","$4.000","",["Fileto","Boloñesa","Rosa","Blanca"]]]}]},
  {id:"postres",t:"Postres y panificados",g:[
   {h:"Postres",i:[
    ["Bombón escocés","$7.900","Helado de crema americana con corazón de dulce de leche, cubierto con chocolate crujiente."],
-   ["Almendrado","$7.900","Helado de crema cubierto con chocolate y almendras crocantes."]]},
+   ["Almendrado","$7.900","Helado de crema cubierto con chocolate y almendras crocantes."],
+    ["Flan","$9.000"]]},
   {h:"Panificados",i:[
    ["Medialuna dulce","$1.900"],
    ["Medialuna rellena","$3.000","Clásica medialuna, rellena de jamón y queso."],
@@ -115,10 +116,10 @@ const MENU=[
   ["Espresso","$5.000"],["Café cortado","$6.000"],["Café c/ leche americano","$7.000"],
   ["Chocolate caliente","$6.900"],["Té","$4.900","Consultar variedad disponible."]]}]},
  {id:"bebidas",t:"Bebidas",g:[
-  {h:"Aguas y gaseosas",i:[["Agua sin gas","$4.900"],["Agua con gas","$5.000"],["Gaseosa línea Coca","$5.900"],["Agua saborizada","$6.000"]]},
-  {h:"Licuados y limonada",i:[["Smoothie / licuados","$10.000","",["Mango y durazno","Banana","Frambuesa y frutilla"]],["Limonada en jarra","$19.000","Con menta y jengibre."]]},
-  {h:"Vinos y espumantes",i:[["Fruto","$30.000","",["Tinto","Blanco"]],["Martino rosé","$36.000"]]},
-  {h:"Cervezas",i:[["Cerveza Corona 340 cc","$9.900"]]}]}
+  {h:"Aguas y gaseosas",i:[["Agua sin gas","$5.000"],["Agua con gas","$5.000"],["Gaseosa línea Coca","$6.000"],["Agua saborizada","$6.000"]]},
+  {h:"Licuados y limonada",i:[["Smoothie / licuados","$10.000","",["Mango y durazno","Banana","Frambuesa y frutilla"]],["Limonada en jarra","$17.000","Con menta y jengibre."]]},
+  {h:"Vinos y espumantes",i:[["Fruto","$25.000","",["Tinto","Blanco"]],["Martino rosé","$30.000"]]},
+  {h:"Cervezas",i:[["Cerveza Corona 340 cc","$8.000"]]}]}
 ];
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const item=([n,p,d,o])=>`<div class="it" data-s="${esc((n+' '+(d||'')+' '+(o||[]).join(' ')).toLowerCase())}"><div class="row"><span class="n">${esc(n)}</span><span class="p">${p}</span></div>${d?`<p class="d">${esc(d)}</p>`:''}${o?`<ul>${o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`;
