@@ -99,10 +99,9 @@ const MENU=[
   ["Milanesa de ternera napolitana","$28.900","Ternera rebozada, con salsa de tomate, jamón y queso, acompañada con papas fritas, ensalada mixta o puré de papa."],
   ["Ojo de bife","$35.000","Acompañado con papas fritas, ensalada mixta o puré de papa."]]}]},
  {id:"hamburguesas",t:"Hamburguesas",g:[
-  {h:"Cheddar",i:[["Simple","$18.000"],["Doble","$21.000"],["Triple","$24.000"]]},
-  {h:"Bacon",i:[["Simple","$20.000"],["Doble","$22.000"],["Triple","$25.000"]]},
-  {h:"Oklahoma",i:[["Simple","$20.000"],["Doble","$22.000"],["Triple","$25.000"]]},
-  {h:"American",i:[["Simple","$23.000"],["Doble","$25.000"],["Triple","$27.000"]]}]},
+  {h:"Cheddar",d:"Blend de carne y cheddar, entre panes.",i:[["Simple","$19.000"],["Doble","$23.000"]]},
+  {h:"Completa",d:"Blend de carne, huevo, jamón, queso, tomate y lechuga, entre panes.",i:[["Simple","$24.900"],["Doble","$27.900"]]},
+  {h:"Casablanca",d:"Blend de carne, cebolla caramelizada, panceta y cheddar, entre panes.",i:[["Simple","$24.000"],["Doble","$27.000"]]}]},
  {id:"pastas",t:"Pastas",g:[{i:[
   ["Sorrentinos","$27.900","Clásicos sorrentinos rellenos de jamón y mozzarella."],
   ["Raviolones","$26.000","Raviolones rellenos de 4 quesos."],
@@ -130,7 +129,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 const item=([n,p,d,o],k='')=>`<div class="it" data-s="${esc((k+' '+n+' '+(d||'')+' '+(o||[]).join(' ')).toLowerCase())}"><div class="row"><span class="n">${esc(n)}</span><span class="p">${p}</span></div>${d?`<p class="d">${esc(d)}</p>`:''}${o?`<ul>${o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`;
 const one=s=>s.g.length===1;
 document.getElementById('menu').innerHTML=MENU.map(s=>`<section id="${s.id}"><h2>${s.t}</h2><div class="cols">${
-  one(s)?s.g[0].i.map(item).join(''):s.g.map(g=>`<div class="group"><h3>${g.h}</h3>${g.i.map(x=>item(x,s.id==='hamburguesas'?'hamburguesa '+g.h:g.h)).join('')}</div>`).join('')
+  one(s)?s.g[0].i.map(item).join(''):s.g.map(g=>`<div class="group"><h3>${g.h}</h3>${g.d?`<p class="d">${esc(g.d)}</p>`:''}${g.i.map(x=>item(x,(s.id==='hamburguesas'?'hamburguesa ':'')+g.h+' '+(g.d||''))).join('')}</div>`).join('')
 }</div></section>`).join('');
 const nav=document.getElementById('nav');
 nav.innerHTML=MENU.map(s=>`<a href="#${s.id}" data-id="${s.id}">${s.t}</a>`).join('');
