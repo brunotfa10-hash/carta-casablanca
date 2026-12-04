@@ -70,7 +70,7 @@ footer .fin{font-family:Fraunces,Georgia,serif;font-size:28px;color:var(--ink);f
   <div class="dia">
     <h2>Plato del día</h2>
     <p>Cada día preparamos una propuesta diferente. Consultanos cuál es el plato de hoy.</p>
-    <b>$22.900</b>
+    <b data-k="menu-del-dia">$22.900</b>
   </div>
 </header>
 <nav aria-label="Secciones"><div class="scroll" id="nav"></div></nav>
@@ -126,11 +126,24 @@ const MENU=[
   {h:"Cervezas",i:[["Cerveza Corona 340 cc","$8.000"]]}]}
 ];
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const item=([n,p,d,o],k='')=>`<div class="it" data-s="${esc((k+' '+n+' '+(d||'')+' '+(o||[]).join(' ')).toLowerCase())}"><div class="row"><span class="n">${esc(n)}</span><span class="p">${p}</span></div>${d?`<p class="d">${esc(d)}</p>`:''}${o?`<ul>${o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`;
+// Producto del panel (Gastronomía → Carta y stock) del que sale el precio de cada plato.
+const PANEL={"Crispy chicken":"crispy-chicken","Tequeños":"tequenos","Papas clásicas":"papas-clasicas","Croquetas de jamón y queso":"croquetas-de-jamon-y-queso","Salsas para acompañar":"salsa-cheddar","Rabas":"rabas",
+ "Paella de mariscos":"paella-de-mariscos","Empanadas":"empanada-pollo","Suprema":"suprema","Suprema napolitana":"suprema-napolitana","Milanesa de ternera":"milanesa-de-ternera","Milanesa de ternera napolitana":"milanesa-de-ternera-napolitana","Ojo de bife":"ojo-de-bife",
+ "Cheddar|Simple":"hamburguesa-cheddar-simple","Cheddar|Doble":"hamburguesa-cheddar-doble","Completa|Simple":"hamburguesa-completa-simple","Completa|Doble":"hamburguesa-completa-doble","Casablanca|Simple":"hamburguesa-casablanca-simple","Casablanca|Doble":"hamburguesa-casablanca-doble",
+ "Sorrentinos":"sorrentinos","Raviolones":"ravioles","Tallarines":"tallarines","Salsas":"salsa-fileto",
+ "Bombón escocés":"bombon-escoces","Almendrado":"almendrado","Flan":"flan-casero","Medialuna dulce":"medialuna-dulce","Medialuna rellena":"medialuna-rellena-j-q","Tostado":"tostado-j-q",
+ "Espresso":"espresso","Café cortado":"cafe-cortado","Café c/ leche americano":"cafe-c-leche-americano","Chocolate caliente":"chocolate-caliente","Té":"te",
+ "Agua sin gas":"agua-sin-gas","Agua con gas":"agua-con-gas","Gaseosa línea Coca":"gaseosa-linea-coca","Agua saborizada":"agua-saborizada","Smoothie / licuados":"smoothie-licuado","Limonada en jarra":"limonada-en-jarra","Fruto":"vino-fruto-tinto","Martino rosé":"vino-martino-rose","Cerveza Corona 340 cc":"cerveza-corona"};
+const item=([n,p,d,o],k='',g='')=>`<div class="it" data-s="${esc((k+' '+n+' '+(d||'')+' '+(o||[]).join(' ')).toLowerCase())}"><div class="row"><span class="n">${esc(n)}</span><span class="p" data-k="${PANEL[g?g+'|'+n:n]||''}">${p}</span></div>${d?`<p class="d">${esc(d)}</p>`:''}${o?`<ul>${o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`;
 const one=s=>s.g.length===1;
 document.getElementById('menu').innerHTML=MENU.map(s=>`<section id="${s.id}"><h2>${s.t}</h2><div class="cols">${
-  one(s)?s.g[0].i.map(item).join(''):s.g.map(g=>`<div class="group"><h3>${g.h}</h3>${g.d?`<p class="d">${esc(g.d)}</p>`:''}${g.i.map(x=>item(x,(s.id==='hamburguesas'?'hamburguesa ':'')+g.h+' '+(g.d||''))).join('')}</div>`).join('')
+  one(s)?s.g[0].i.map(x=>item(x)).join(''):s.g.map(g=>`<div class="group"><h3>${g.h}</h3>${g.d?`<p class="d">${esc(g.d)}</p>`:''}${g.i.map(x=>item(x,(s.id==='hamburguesas'?'hamburguesa ':'')+g.h+' '+(g.d||''),s.id==='hamburguesas'?g.h:'')).join('')}</div>`).join('')
 }</div></section>`).join('');
+// Precios al día desde el panel; si no responde, quedan los precios escritos arriba.
+fetch('https://casablanca-panel.onrender.com/api/carta-publica',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+  if(!j||!j.precios)return;
+  document.querySelectorAll('[data-k]').forEach(el=>{const x=j.precios[el.dataset.k];if(x&&x.p>0)el.textContent='$'+Math.round(x.p).toLocaleString('es-AR')});
+}).catch(()=>{});
 const nav=document.getElementById('nav');
 nav.innerHTML=MENU.map(s=>`<a href="#${s.id}" data-id="${s.id}">${s.t}</a>`).join('');
 const links=[...nav.querySelectorAll('a')];let dragging=false,dt;nav.addEventListener('touchstart',()=>{dragging=true;clearTimeout(dt)},{passive:true});nav.addEventListener('touchend',()=>{dt=setTimeout(()=>dragging=false,800)},{passive:true});
