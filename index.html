@@ -110,8 +110,7 @@ const MENU=[
  {id:"postres",t:"Postres y panificados",g:[
   {h:"Postres",i:[
    ["Bombón escocés","$7.900","Helado de crema americana con corazón de dulce de leche, cubierto con chocolate crujiente."],
-   ["Almendrado","$7.900","Helado de crema cubierto con chocolate y almendras crocantes."],
-    ["Flan","$9.000"]]},
+   ["Almendrado","$7.900","Helado de crema cubierto con chocolate y almendras crocantes."]]},
   {h:"Panificados",i:[
    ["Medialuna dulce","$1.900"],
    ["Medialuna rellena","$3.000","Clásica medialuna, rellena de jamón y queso."],
@@ -131,7 +130,7 @@ const PANEL={"Crispy chicken":"crispy-chicken","Tequeños":"tequenos","Papas cl�
  "Paella de mariscos":"paella-de-mariscos","Empanadas":"empanada-pollo","Suprema":"suprema","Suprema napolitana":"suprema-napolitana","Milanesa de ternera":"milanesa-de-ternera","Milanesa de ternera napolitana":"milanesa-de-ternera-napolitana","Ojo de bife":"ojo-de-bife",
  "Cheddar|Simple":"hamburguesa-cheddar-simple","Cheddar|Doble":"hamburguesa-cheddar-doble","Completa|Simple":"hamburguesa-completa-simple","Completa|Doble":"hamburguesa-completa-doble","Casablanca|Simple":"hamburguesa-casablanca-simple","Casablanca|Doble":"hamburguesa-casablanca-doble",
  "Sorrentinos":"sorrentinos","Raviolones":"ravioles","Tallarines":"tallarines","Salsas":"salsa-fileto",
- "Bombón escocés":"bombon-escoces","Almendrado":"almendrado","Flan":"flan-casero","Medialuna dulce":"medialuna-dulce","Medialuna rellena":"medialuna-rellena-j-q","Tostado":"tostado-j-q",
+ "Bombón escocés":"bombon-escoces","Almendrado":"almendrado","Medialuna dulce":"medialuna-dulce","Medialuna rellena":"medialuna-rellena-j-q","Tostado":"tostado-j-q",
  "Espresso":"espresso","Café cortado":"cafe-cortado","Café c/ leche americano":"cafe-c-leche-americano","Chocolate caliente":"chocolate-caliente","Té":"te",
  "Agua sin gas":"agua-sin-gas","Agua con gas":"agua-con-gas","Gaseosa línea Coca":"gaseosa-linea-coca","Agua saborizada":"agua-saborizada","Smoothie / licuados":"smoothie-licuado","Limonada en jarra":"limonada-en-jarra","Fruto":"vino-fruto-tinto","Martino rosé":"vino-martino-rose","Cerveza Corona 340 cc":"cerveza-corona"};
 const item=([n,p,d,o],k='',g='')=>`<div class="it" data-s="${esc((k+' '+n+' '+(d||'')+' '+(o||[]).join(' ')).toLowerCase())}"><div class="row"><span class="n">${esc(n)}</span><span class="p" data-k="${PANEL[g?g+'|'+n:n]||''}">${p}</span></div>${d?`<p class="d">${esc(d)}</p>`:''}${o?`<ul>${o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`;
