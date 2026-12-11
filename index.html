@@ -120,7 +120,7 @@ const MENU=[
   {h:"Aguas y gaseosas",i:[["Agua sin gas","$5.000"],["Agua con gas","$5.000"],["Gaseosa línea Coca","$6.000"],["Agua saborizada","$6.000"]]},
   {h:"Licuados y limonada",i:[["Smoothie / licuados","$10.000","",["Mango y durazno","Banana","Frambuesa y frutilla"]],["Limonada en jarra","$17.000","Con menta y jengibre."]]},
   {h:"Vinos y espumantes",i:[["Fruto","$25.000","",["Tinto","Blanco"]],["Martino rosé","$30.000"]]},
-  {h:"Cervezas",i:[["Cerveza Corona 340 cc","$8.000"]]}]}
+  {h:"Cervezas",i:[["Cerveza Corona 340 cc","$8.000"],["Cerveza Corona 710 cc","$15.000"]]}]}
 ];
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // Producto del panel (Gastronomía → Carta y stock) del que sale el precio de cada plato.
@@ -130,7 +130,7 @@ const PANEL={"Crispy chicken":"crispy-chicken","Tequeños":"tequenos","Papas cl�
  "Sorrentinos":"sorrentinos","Raviolones":"ravioles","Tallarines":"tallarines","Salsas":"salsa-fileto",
  "Bombón escocés":"bombon-escoces","Almendrado":"almendrado","Medialuna dulce":"medialuna-dulce","Medialuna rellena":"medialuna-rellena-j-q","Tostado":"tostado-j-q",
  "Espresso":"espresso","Café cortado":"cafe-cortado","Café c/ leche americano":"cafe-c-leche-americano","Chocolate caliente":"chocolate-caliente","Té":"te",
- "Agua sin gas":"agua-sin-gas","Agua con gas":"agua-con-gas","Gaseosa línea Coca":"gaseosa-linea-coca","Agua saborizada":"agua-saborizada","Smoothie / licuados":"smoothie-licuado","Limonada en jarra":"limonada-en-jarra","Fruto":"vino-fruto-tinto","Martino rosé":"vino-martino-rose","Cerveza Corona 340 cc":"cerveza-corona"};
+ "Agua sin gas":"agua-sin-gas","Agua con gas":"agua-con-gas","Gaseosa línea Coca":"gaseosa-linea-coca","Agua saborizada":"agua-saborizada","Smoothie / licuados":"smoothie-licuado","Limonada en jarra":"limonada-en-jarra","Fruto":"vino-fruto-tinto","Martino rosé":"vino-martino-rose","Cerveza Corona 340 cc":"cerveza-corona","Cerveza Corona 710 cc":"cerveza-corona-710ml"};
 const item=([n,p,d,o],k='',g='')=>`<div class="it" data-s="${esc((k+' '+n+' '+(d||'')+' '+(o||[]).join(' ')).toLowerCase())}"><div class="row"><span class="n">${esc(n)}</span><span class="p" data-k="${PANEL[g?g+'|'+n:n]||''}">${p}</span></div>${d?`<p class="d">${esc(d)}</p>`:''}${o?`<ul>${o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`;
 const one=s=>s.g.length===1;
 document.getElementById('menu').innerHTML=MENU.map(s=>`<section id="${s.id}"><h2>${s.t}</h2><div class="cols">${
