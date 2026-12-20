@@ -99,7 +99,8 @@ const MENU=[
   ["Milanesa de ternera napolitana","$28.900","Ternera rebozada, con salsa de tomate, jamón y queso, acompañada con papas fritas, ensalada mixta o puré de papa."]]}]},
  {id:"ensaladas",t:"Ensaladas",g:[{i:[
   ["Ensalada César","$19.500","Lechuga, pollo grillado, croutons, queso parmesano y aderezo César."],
-  ["Ensalada mediterránea","$17.000","Mix de verdes, tomate, pepino, cebolla morada, olivas negras y queso feta, con aceite de oliva."]]}]},
+  ["Ensalada mediterránea","$17.000","Mix de verdes, tomate, pepino, cebolla morada, olivas negras y queso feta, con aceite de oliva."],
+  ["Ensalada mixta","$15.000","Lechuga, tomate y cebolla."]]}]},
  {id:"hamburguesas",t:"Hamburguesas",g:[
   {h:"Cheddar",d:"Blend de carne y cheddar, entre panes.",i:[["Simple","$19.000"],["Doble","$23.000"]]},
   {h:"Completa",d:"Blend de carne, huevo, jamón, queso, tomate y lechuga, entre panes.",i:[["Simple","$24.900"],["Doble","$27.900"]]},
@@ -131,7 +132,7 @@ const MENU=[
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // Producto del panel (Gastronomía → Carta y stock) del que sale el precio de cada plato.
 const PANEL={"Crispy chicken":"crispy-chicken","Tequeños":"tequenos","Papas clásicas":"papas-clasicas","Croquetas de jamón y queso":"croquetas-de-jamon-y-queso","Salsas para acompañar":"salsa-cheddar","Rabas":"rabas",
- "Ensalada César":"ensalada-cesar","Ensalada mediterránea":"ensalada-mediterranea","Paella de mariscos":"paella-de-mariscos",
+ "Ensalada César":"ensalada-cesar","Ensalada mediterránea":"ensalada-mediterranea","Ensalada mixta":"ensalada-mixta","Paella de mariscos":"paella-de-mariscos",
  "Empanadas":"empanada-pollo","Suprema":"suprema","Suprema napolitana":"suprema-napolitana","Milanesa de ternera":"milanesa-de-ternera","Milanesa de ternera napolitana":"milanesa-de-ternera-napolitana",
  "Cheddar|Simple":"hamburguesa-cheddar-simple","Cheddar|Doble":"hamburguesa-cheddar-doble","Completa|Simple":"hamburguesa-completa-simple","Completa|Doble":"hamburguesa-completa-doble","Casablanca|Simple":"hamburguesa-casablanca-simple","Casablanca|Doble":"hamburguesa-casablanca-doble",
  "Sorrentinos":"sorrentinos","Raviolones":"ravioles","Tallarines":"tallarines","Salsas":"salsa-fileto",
