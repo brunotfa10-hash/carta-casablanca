@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27384a"/><stop offset="1" stop-color="#c98a63"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1a18"/><stop offset="1" stop-color="#5b3626"/></linearGradient>
+<linearGradient id="vel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4d0f1a"/><stop offset=".5" stop-color="#8f2233"/><stop offset="1" stop-color="#4d0f1a"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c983"/><stop offset="1" stop-color="#fff0c9"/></linearGradient>
+<linearGradient id="bot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14251d"/><stop offset="1" stop-color="#3b5a44"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffdf9c" stop-opacity=".62"/><stop offset="1" stop-color="#ffdf9c" stop-opacity="0"/></radialGradient>
+<clipPath id="arch"><path d="M210 620V330C160 230 250 110 370 80C490 110 580 230 530 330V620Z"/></clipPath>
+</defs>
+<rect width="800" height="800" fill="url(#wall)"/>
+<path d="M188 620V336C132 222 238 86 370 52C502 86 608 222 552 336V620Z" fill="#d8b173"/>
+<g clip-path="url(#arch)">
+<rect x="150" y="60" width="440" height="570" fill="url(#sky)"/>
+<circle cx="315" cy="215" r="43" fill="#fff1d2"/>
+<g fill="#fff1d2"><circle cx="420" cy="170" r="3"/><circle cx="470" cy="245" r="2.5"/><circle cx="250" cy="290" r="2.5"/><circle cx="390" cy="280" r="2"/><circle cx="375" cy="125" r="2.5"/></g>
+<rect x="150" y="440" width="440" height="190" fill="#294a5c"/><path d="M150 440H590V452H150Z" fill="#8d8478"/><g stroke="#fff1d2" stroke-width="6" stroke-linecap="round" opacity=".75"><path d="M280 462H350M296 480H336M270 500H345M300 520H362M286 541H330"/></g><path d="M150 575Q300 530 400 568T590 540V640H150Z" fill="#a98560"/><path d="M150 600Q290 570 420 600T590 585V640H150Z" fill="#6f5140"/>
+</g>
+<path d="M0 0H190C185 210 140 330 60 420C95 520 100 620 85 800H0Z" fill="url(#vel)"/>
+<path d="M45 0C48 200 35 320 20 410M95 0C95 210 70 330 38 415M145 0C140 200 105 320 52 415M35 440C55 560 55 680 48 800" fill="none" stroke="#3a0912" stroke-width="7" opacity=".65"/>
+<path d="M0 402Q40 430 70 404L76 428Q38 454 0 430Z" fill="#d8b173"/>
+<circle cx="640" cy="390" r="330" fill="url(#glow)"/>
+<path d="M0 650H800V800H0Z" fill="#6b3a22"/><path d="M0 640H800V664H0Z" fill="#a8683b"/><path d="M0 664H800V676H0Z" fill="#43210f"/>
+<g><ellipse cx="640" cy="648" rx="78" ry="13" fill="#43210f"/><path d="M632 430H648V600Q650 625 690 636V646H590V636Q630 625 632 600Z" fill="#c4974f"/><path d="M642 430H648V600Q650 625 690 636V646H650Q642 620 642 600Z" fill="#7d5525"/><path d="M582 270H698L752 440H528Z" fill="url(#shade)"/><path d="M528 440H752L748 428H532ZM582 270H698L701 280H579Z" fill="#c4974f"/></g>
+<g><ellipse cx="318" cy="651" rx="62" ry="9" fill="#43210f"/><path d="M292 330H328V430Q330 455 350 475Q360 486 360 505V636Q360 648 346 648H274Q260 648 260 636V505Q260 486 270 475Q290 455 292 430Z" fill="url(#bot)"/><path d="M290 322H330V382H290Z" fill="#8f2233"/><path d="M320 322H330V382H320Z" fill="#bd4354"/><rect x="260" y="520" width="100" height="82" fill="#f3e3c3"/><path d="M290 588V562Q284 545 310 534Q336 545 330 562V588Z" fill="#8f2233"/><path d="M349 500V515M349 607V632" stroke="#a9c4a5" stroke-width="5" stroke-linecap="round"/></g>
+<g id="g1"><path d="M392 470H468Q474 560 430 566Q386 560 392 470Z" fill="#ffeccb" opacity=".24"/><path d="M390 508H470Q468 558 430 562Q392 558 390 508Z" fill="#8f1d30"/><ellipse cx="430" cy="508" rx="40" ry="6" fill="#c14a5a"/><path d="M430 566V640M402 645Q430 632 458 645Z" fill="#ffeccb" stroke="#ffeccb" stroke-width="5" opacity=".85"/><path d="M392 470Q386 560 430 566Q474 560 468 470" fill="none" stroke="#ffeccb" stroke-width="3" opacity=".8"/><ellipse cx="430" cy="470" rx="38" ry="6" fill="none" stroke="#ffeccb" stroke-width="3"/></g>
+<use href="#g1" x="82" y="8"/>
+</svg>
