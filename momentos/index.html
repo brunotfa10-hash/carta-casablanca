@@ -57,7 +57,7 @@ footer a{color:var(--gold)}
 <section id="salado"><h2>Algo rápido y salado</h2><p>Para matar el hambre sin moverte de la habitación.</p><ul></ul></section>
 <section id="dulce"><h2>Un gusto dulce</h2><p>Porque sí, que para eso estás de vacaciones.</p><ul></ul></section>
 </main>
-<footer><p>¿Querés armar tu propio momento? <a href="https://carta-casablanca.onrender.com/" target="_blank" rel="noopener">Mirá la carta completa</a>.</p><p>El precio tachado es la suma de los precios de la carta; el otro ya tiene el 10% de descuento. Todo está sujeto a disponibilidad y horario de cocina. Si tenés alguna alergia o no comés gluten, avisanos antes de pedir. Bebidas alcohólicas solo para mayores de 18 años.</p></footer>
+<footer><p>¿Querés armar tu propio momento? <a href="https://carta-casablanca.onrender.com/" target="_blank" rel="noopener">Mirá la carta completa</a>.</p><p>El precio tachado es la suma de los precios de la carta; el otro ya tiene el 10% de descuento, redondeado a tu favor. Todo está sujeto a disponibilidad y horario de cocina. Si tenés alguna alergia o no comés gluten, avisanos antes de pedir. Bebidas alcohólicas solo para mayores de 18 años.</p></footer>
 <div id="bar"><div id="sum" aria-live="polite"></div><label for="room">Habitación <input id="room" inputmode="numeric" maxlength="6" autocomplete="off"></label><div id="btns"><button id="send">Enviar por WhatsApp</button><button id="desk">Pedir en recepción</button></div><div id="msg" role="status"></div></div>
 <script>
 {
@@ -67,6 +67,8 @@ footer a{color:var(--gold)}
 const WHATSAPP = "5492254534559";
 // Porcentaje de descuento sobre la suma de la carta
 const DESCUENTO = 10;
+// Los precios se redondean para abajo a un multiplo de este valor
+const REDONDEO = 500;
 const PRECIOS = {
   "Tostado de jamón y queso":13000, "Café cortado":6000, "Empanada a elección":4000, "Gaseosa":6000,
   "Papas clásicas":12000, "Tequeños":12000, "Croquetas de jamón y queso":18000, "Rabas":23000,
@@ -95,7 +97,7 @@ const $=i=>document.getElementById(i), money=n=>"$"+String(n).replace(/\B(?=(\d{
 const all=[];
 for(const [k,ms] of Object.entries(MOMENTOS)){
   $(k).querySelector("ul").innerHTML=ms.map(([nombre,frase,items])=>{
-    const id="m"+all.length,carta=Object.entries(items).reduce((s,[p,n])=>s+PRECIOS[p]*n,0),precio=Math.round(carta*(100-DESCUENTO)/100),que=Object.entries(items).map(([p,n])=>n+" × "+p).join(" + ");
+    const id="m"+all.length,carta=Object.entries(items).reduce((s,[p,n])=>s+PRECIOS[p]*n,0),precio=Math.floor(carta*(100-DESCUENTO)/100/REDONDEO)*REDONDEO,que=Object.entries(items).map(([p,n])=>n+" × "+p).join(" + ");
     all.push({id,nombre,precio,que});
     return `<li><h3>${nombre}</h3><p>${frase}</p><p class="que">${que}</p><div class="pie"><div><s aria-label="Precio de carta ${money(carta)}">${money(carta)}</s><strong>${money(precio)}</strong></div><div data-c="${id}"></div></div></li>`}).join("");
 }
