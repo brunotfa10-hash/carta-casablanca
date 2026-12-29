@@ -89,13 +89,13 @@ footer .fin{font-family:Fraunces,Georgia,serif;font-size:28px;color:var(--ink);f
 {
 const MENU=[
  {id:"entradas",t:"Entradas",nota:"Todas las entradas salen con cheddar o ali oli, a gusto del cliente.",g:[{i:[
-  ["Crispy chicken","$20.700","Pollo frito, marinado y rebozado con finas hierbas."],
-  ["Tequeños","$13.800","Bastones de masa crujiente rellenos de queso."],
-  ["Papas clásicas","$13.800","Porción para compartir, corte tradicional, doradas al punto justo."],
-  ["Croquetas de jamón y queso","$20.700","Bocados dorados rellenos de jamón y queso fundido."],
-  ["Rabas","$26.450","Porción para compartir de anillos de calamar fritos, junto con gajos de limón."],
-  ["Rabas a la provenzal","$27.600",""],
-  ["Rabas a la leonesa","$30.475","Con cebolla caramelizada y una reducción de vino blanco."]]}]},
+  ["Crispy chicken","$20.500","Pollo frito, marinado y rebozado con finas hierbas."],
+  ["Tequeños","$14.000","Bastones de masa crujiente rellenos de queso."],
+  ["Papas clásicas","$14.000","Porción para compartir, corte tradicional, doradas al punto justo."],
+  ["Croquetas de jamón y queso","$20.500","Bocados dorados rellenos de jamón y queso fundido."],
+  ["Rabas","$26.500","Porción para compartir de anillos de calamar fritos, junto con gajos de limón."],
+  ["Rabas a la provenzal","$27.500",""],
+  ["Rabas a la leonesa","$30.500","Con cebolla caramelizada y una reducción de vino blanco."]]}]},
  {id:"minutas",t:"Minutas",g:[{i:[
   ["Paella de mariscos","$26.000","Clásica receta española con arroz, mejillones, camarones, almejas, calamares y sofrito artesanal."],
   ["Empanadas","$4.000","",["Pollo","Carne","Jamón y queso"]],
@@ -138,7 +138,7 @@ const MENU=[
   {h:"Aguas y gaseosas",i:[["Agua sin gas","$5.000"],["Agua con gas","$5.000"],["Gaseosa línea Coca","$6.000"],["Agua saborizada","$6.000"]]},
   {h:"Licuados y limonada",i:[["Smoothie / licuados","$10.000","",["Mango y durazno","Banana","Frambuesa y frutilla"]],["Limonada en jarra","$17.000","Con menta y jengibre."]]},
   {h:"Vinos y espumantes",i:[["Alma Mora","$17.000","Vino tinto."],["Los Árboles","$16.000","Vino blanco dulce."],["Martino rosé","$30.000"]]},
-  {h:"Tragos",i:[["Vermut rosso","$12.000","Clásico aperitivo italiano, servido con un toque de agua con gas y una rodaja de naranja."],["Gin de frutos rojos","$14.000"]]},
+  {h:"Tragos",i:[["Vermut rosso","$12.000","Clásico aperitivo italiano, servido con un toque de agua con gas y una rodaja de naranja."],["Gin de frutos rojos","$14.000"],["Whisky Johnnie Walker","$17.000"]]},
   {h:"Cervezas",i:[["Cerveza Corona 340 cc","$8.000"],["Cerveza Corona 710 cc","$15.000"]]}]}
 ];
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -150,7 +150,7 @@ const PANEL={"Crispy chicken":"crispy-chicken","Tequeños":"tequenos","Papas cl�
  "Sorrentinos":"sorrentinos","Raviolones":"ravioles","Tallarines":"tallarines","Salsas":"salsa-fileto",
  "Bombón escocés":"bombon-escoces","Almendrado":"almendrado","Panqueque":"panqueque","Medialuna dulce":"medialuna-dulce","Medialuna rellena":"medialuna-rellena-j-q","Porción de budín":"porcion-de-budin","Tostado":"tostado-j-q",
  "Espresso":"espresso","Café cortado":"cafe-cortado","Café c/ leche americano":"cafe-c-leche-americano","Chocolate caliente":"chocolate-caliente","Té":"te",
- "Agua sin gas":"agua-sin-gas","Agua con gas":"agua-con-gas","Gaseosa línea Coca":"gaseosa-linea-coca","Agua saborizada":"agua-saborizada","Smoothie / licuados":"smoothie-licuado","Limonada en jarra":"limonada-en-jarra","Alma Mora":"vino-alma-mora-botella","Los Árboles":"vino-los-arboles-botella","Martino rosé":"vino-martino-rose","Vermut rosso":"vermut-rosso","Gin de frutos rojos":"gin-frutos-rojos","Cerveza Corona 340 cc":"cerveza-corona","Cerveza Corona 710 cc":"cerveza-corona-710ml"};
+ "Agua sin gas":"agua-sin-gas","Agua con gas":"agua-con-gas","Gaseosa línea Coca":"gaseosa-linea-coca","Agua saborizada":"agua-saborizada","Smoothie / licuados":"smoothie-licuado","Limonada en jarra":"limonada-en-jarra","Alma Mora":"vino-alma-mora-botella","Los Árboles":"vino-los-arboles-botella","Martino rosé":"vino-martino-rose","Vermut rosso":"vermut-rosso","Gin de frutos rojos":"gin-frutos-rojos","Whisky Johnnie Walker":"whisky-johnnie-walker","Cerveza Corona 340 cc":"cerveza-corona","Cerveza Corona 710 cc":"cerveza-corona-710ml"};
 // Íconos por plato: v = vegetariano, g = sin TACC. Sólo platos confirmados; ante la duda, no va.
 const MARCAS={"Tequeños":"v","Papas clásicas":"vg","Pollo grillé":"g","Ensalada mediterránea":"vg","Ensalada mixta":"vg","Raviolones":"v","Tallarines":"v","Bombón escocés":"vg","Almendrado":"vg","Flan":"v","Budín de pan":"v","Medialuna dulce":"v"};
 const ICONO={
